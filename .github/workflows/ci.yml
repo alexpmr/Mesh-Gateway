@@ -39,9 +39,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: mesh-gateway-windows
-          path: dist/mesh-gateway-windows.zip
+          path: |
+            dist/mesh-gateway-windows.zip
+            dist/SHA256SUMS
       - name: Publicar na release (tags v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/mesh-gateway-windows.zip
+          files: |
+            dist/mesh-gateway-windows.zip
+            dist/SHA256SUMS

@@ -1,6 +1,9 @@
 MESH GATEWAY PARA WINDOWS
 =========================
 
+0. Extraia numa pasta sua (ex.: C:\MeshGateway), fora de "Arquivos de
+   Programas", para que o programa consiga se atualizar sozinho.
+
 1. Ligue os radios no USB (Meshtastic e/ou MeshCore com firmware Companion).
    Se o Windows nao reconhecer, instale o driver USB do radio (CP210x ou CH340).
 
@@ -21,3 +24,16 @@ Para rodar como servico (iniciar com o Windows), use o NSSM (https://nssm.cc):
 
 Feche apps que usam a mesma porta COM (Meshtastic Desktop, navegador com o
 cliente web, MeshCore app), pois so um programa por vez pode usar a porta.
+
+ATUALIZAR O MESH GATEWAY
+   mesh-gateway.exe update --check    verifica se ha versao nova
+   mesh-gateway.exe update            baixa, confere e instala
+   Ou ative no config.yaml:  update: {auto: true}
+   Com iniciar.bat ou NSSM, o programa reinicia sozinho apos atualizar.
+
+ATUALIZAR O FIRMWARE DOS RADIOS (feche o Mesh Gateway antes)
+   Meshtastic ESP32 por Wi-Fi (firmware 2.7.18+, adaptador com connection: tcp):
+      mesh-gateway.exe firmware mt firmware-heltec-v3-2.7.18.bin
+   Meshtastic nRF52 (RAK4631, T-Echo): mesh-gateway.exe firmware mt --dfu
+      e copie o .uf2 para o "pendrive" que aparece.
+   MeshCore: pelo USB em https://flasher.meshcore.co.uk

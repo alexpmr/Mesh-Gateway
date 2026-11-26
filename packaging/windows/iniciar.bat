@@ -6,5 +6,8 @@ if not exist config.yaml (
   pause
   exit /b 1
 )
+:inicio
 mesh-gateway.exe -c config.yaml
+rem Codigo 3 = atualizou para uma versao nova: inicia de novo.
+if errorlevel 3 if not errorlevel 4 goto inicio
 pause

@@ -117,6 +117,50 @@ Ajuste as portas seriais em `docker-compose.yml` e rode `docker compose up -d`.
 O rádio por Bluetooth não funciona dentro do Docker sem configuração extra; use
 USB ou TCP.
 
+## Atualizações (OTA)
+
+### Do próprio Mesh Gateway
+
+```bash
+mesh-gateway update --check   # mostra a versão instalada e a última release
+mesh-gateway update           # baixa e instala a última release
+```
+
+- **Windows (.exe):** baixa `mesh-gateway-windows.zip` da release, confere o
+  SHA-256 com o `SHA256SUMS` publicado junto e troca o executável. O anterior
+  fica como `mesh-gateway.exe.old` até a próxima execução. Deixe a pasta fora de
+  "Arquivos de Programas" para que o programa tenha permissão de gravar nela.
+- **Linux/macOS (pip):** instala com o `pip` o código da tag da release. O
+  usuário que roda o comando precisa poder gravar no `.venv`, por exemplo
+  `sudo /opt/mesh-gateway/.venv/bin/mesh-gateway update`.
+- **Docker:** não se atualiza sozinho; gere a imagem de novo com
+  `git pull && docker compose up -d --build`.
+
+Na seção `update` do `config.yaml`, `notify: true` (o padrão) avisa no log
+quando sai uma versão nova. Com `auto: true` o gateway instala a versão nova e
+encerra com o código 3, para que o supervisor o reinicie: o `iniciar.bat`, o
+NSSM e o systemd fazem isso. No systemd com `DynamicUser=yes` o serviço não
+pode gravar no `.venv`, então use `notify` e atualize manualmente, ou rode o
+serviço com o usuário dono da instalação.
+
+As releases são publicadas pelo GitHub Actions ao criar uma tag `v*`
+(por exemplo `git tag v0.3.0 && git push --tags`).
+
+### Firmware dos rádios
+
+Pare o gateway antes: o rádio só aceita um programa conectado de cada vez.
+
+| Rádio | Como |
+|---|---|
+| Meshtastic ESP32 (Heltec, T-Beam, Station G2...), firmware 2.7.18 ou mais novo, ligado por Wi-Fi | `mesh-gateway firmware mt firmware-<placa>-<versão>.bin` (OTA pela rede) |
+| Meshtastic nRF52 (RAK4631, T-Echo...) | `mesh-gateway firmware mt --dfu` e copie o `.uf2` para o "pendrive" que aparece |
+| Meshtastic ESP32 só no USB, ou firmware antigo | pelo navegador em https://flasher.meshtastic.org |
+| MeshCore | pelo USB em https://flasher.meshcore.co.uk (o protocolo Companion não tem comando de atualização) |
+
+`mt` é o nome do adaptador no `config.yaml`. O arquivo de firmware tem que ser
+o da sua placa; baixe-o em https://flasher.meshtastic.org ou nas releases do
+Meshtastic. O gateway não escolhe nem baixa o firmware sozinho.
+
 ## Como os loops são evitados
 
 - Toda mensagem transmitida por rádio leva o prefixo `[MT:…]` ou `[MC:…]`;

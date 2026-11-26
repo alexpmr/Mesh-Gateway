@@ -11,6 +11,12 @@ dedup_seconds: 60
 # (em segundos). Use 0 para encerrar o programa, ex.: deixar o systemd reiniciar.
 reconnect_seconds: 15
 
+# Atualização do próprio Mesh Gateway a partir das Releases do GitHub.
+update:
+  notify: true      # avisa no log quando houver versão nova
+  auto: false       # true: baixa, instala e reinicia sozinho
+  check_hours: 24
+
 adapters:
   # Rádio Meshtastic ligado neste computador.
   mt:

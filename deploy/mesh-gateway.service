@@ -13,6 +13,7 @@ Wants=network-online.target
 Type=simple
 WorkingDirectory=/opt/mesh-gateway
 ExecStart=/opt/mesh-gateway/.venv/bin/mesh-gateway -c /opt/mesh-gateway/config.yaml
+# Também reinicia após uma atualização automática (código de saída 3).
 Restart=on-failure
 RestartSec=10
 # Usuário sem privilégios, com acesso às portas seriais (grupo dialout).
