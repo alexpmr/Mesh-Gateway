@@ -23,6 +23,9 @@ class MqttAdapter(Adapter):
         self._topic = cfg.get("topic", "meshgateway").rstrip("/")
         self._outbox: asyncio.Queue[tuple[str, str]] = asyncio.Queue(maxsize=200)
 
+    def preload(self) -> None:
+        import aiomqtt  # noqa: F401
+
     async def start(self) -> None:
         self._task = asyncio.create_task(self._run())
 

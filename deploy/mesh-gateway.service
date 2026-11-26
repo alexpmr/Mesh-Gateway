@@ -1,0 +1,25 @@
+# Serviço systemd do Mesh Gateway.
+# Instalação (ajuste o caminho se não usar /opt/mesh-gateway):
+#   sudo cp deploy/mesh-gateway.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now mesh-gateway
+#   journalctl -u mesh-gateway -f        # acompanhar o log
+[Unit]
+Description=Mesh Gateway (Meshtastic <-> MeshCore)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mesh-gateway
+ExecStart=/opt/mesh-gateway/.venv/bin/mesh-gateway -c /opt/mesh-gateway/config.yaml
+Restart=on-failure
+RestartSec=10
+# Usuário sem privilégios, com acesso às portas seriais (grupo dialout).
+DynamicUser=yes
+SupplementaryGroups=dialout
+# Para rádio MeshCore por Bluetooth, remova DynamicUser e rode com um usuário
+# que tenha acesso ao BlueZ (grupo bluetooth).
+
+[Install]
+WantedBy=multi-user.target

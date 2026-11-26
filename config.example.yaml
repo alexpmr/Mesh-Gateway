@@ -7,20 +7,29 @@ gateway_id: gw-casa
 # Ignora a mesma mensagem (origem + autor + texto) repetida dentro deste prazo.
 dedup_seconds: 60
 
+# Se um rádio desconectar ou não for encontrado, tenta de novo após este tempo
+# (em segundos). Use 0 para encerrar o programa, ex.: deixar o systemd reiniciar.
+reconnect_seconds: 15
+
 adapters:
   # Rádio Meshtastic ligado neste computador.
   mt:
     type: meshtastic
     connection: serial        # serial ou tcp
-    # port: /dev/ttyUSB0      # sem porta: detecta o rádio sozinho
+    # port: /dev/ttyUSB0      # Linux; no Windows: COM3. Sem porta: detecta sozinho
     # host: 192.168.0.50      # para connection: tcp
     max_bytes: 200
+    # Limite de envio para este rádio (padrão nos rádios: 10/min, 3 de uma vez).
+    # O excesso espera numa fila de queue_size mensagens; com ela cheia, descarta.
+    # max_per_minute: 10
+    # burst: 3
+    # queue_size: 20
 
   # Rádio MeshCore (firmware Companion) ligado neste computador.
   mc:
     type: meshcore
     connection: serial        # serial, tcp ou ble
-    port: /dev/ttyACM0
+    port: /dev/ttyACM0        # Linux; no Windows: COM4
     # host: 192.168.0.51      # para connection: tcp
     # address: AA:BB:CC:DD:EE:FF  # para connection: ble
     max_bytes: 130
@@ -35,8 +44,12 @@ adapters:
     # password: senha
     topic: meshgateway/minha-rede
 
-# Cada grupo liga canais entre si: o que chega em um ponto vai para todos os
-# outros pontos do grupo. Formato: adaptador:canal (índice do canal no rádio,
-# ou nome livre no MQTT).
+# Formato de cada ponto: adaptador:canal (índice do canal no rádio, ou um nome
+# livre no MQTT). Dois tipos de rota:
+#   - lista: liga os pontos nos dois sentidos;
+#   - from/to: mão única, só de "from" para "to".
 routes:
   - [mt:0, mc:0, net:publico]
+  # Exemplo de mão única: o canal 1 do MeshCore aparece no canal 1 do
+  # Meshtastic, mas nada volta.
+  # - {from: mc:1, to: mt:1}

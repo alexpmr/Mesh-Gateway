@@ -22,6 +22,9 @@ def parse_channel_event(payload: dict) -> tuple[int, Message] | None:
 
 
 class MeshCoreAdapter(Adapter):
+    def preload(self) -> None:
+        import meshcore  # noqa: F401
+
     async def start(self) -> None:
         from meshcore import EventType, MeshCore
 

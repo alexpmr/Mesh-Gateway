@@ -1,0 +1,23 @@
+MESH GATEWAY PARA WINDOWS
+=========================
+
+1. Ligue os radios no USB (Meshtastic e/ou MeshCore com firmware Companion).
+   Se o Windows nao reconhecer, instale o driver USB do radio (CP210x ou CH340).
+
+2. Descubra a porta COM de cada radio:
+   Gerenciador de Dispositivos > Portas (COM e LPT). Ex.: COM3 e COM4.
+
+3. Copie config.example.yaml para config.yaml e edite:
+     mt:  port: COM3
+     mc:  port: COM4
+   No MeshCore por Bluetooth use connection: ble e address: (MAC do radio).
+
+4. Confira a configuracao:   mesh-gateway.exe --check
+   Inicie com dois cliques em iniciar.bat.
+
+Para rodar como servico (iniciar com o Windows), use o NSSM (https://nssm.cc):
+   nssm install MeshGateway "C:\caminho\mesh-gateway.exe" -c "C:\caminho\config.yaml"
+   nssm start MeshGateway
+
+Feche apps que usam a mesma porta COM (Meshtastic Desktop, navegador com o
+cliente web, MeshCore app), pois so um programa por vez pode usar a porta.

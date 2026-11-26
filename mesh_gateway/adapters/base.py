@@ -30,6 +30,9 @@ class Adapter(ABC):
     async def stop(self) -> None:
         pass
 
+    def preload(self) -> None:
+        """Importa as bibliotecas do adaptador (usado por --check)."""
+
     async def _emit(self, channel, msg: Message) -> None:
         if self.on_message:
             await self.on_message(self.name, str(channel), msg)

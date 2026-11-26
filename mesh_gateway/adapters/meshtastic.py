@@ -29,6 +29,11 @@ def parse_packet(packet: dict, my_num: int | None, nodes: dict) -> tuple[int, Me
 
 
 class MeshtasticAdapter(Adapter):
+    def preload(self) -> None:
+        import meshtastic.serial_interface  # noqa: F401
+        import meshtastic.tcp_interface  # noqa: F401
+        import pubsub  # noqa: F401
+
     async def start(self) -> None:
         from pubsub import pub
 
