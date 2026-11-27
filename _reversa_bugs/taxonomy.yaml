@@ -1,0 +1,25 @@
+# Vocabulário controlado do registro de bugs, semeado de _reversa_sdd/architecture.md e domain.md
+area:
+  - roteamento
+  - integracao-radio
+  - integracao-internet
+  - operacao
+  - distribuicao
+module:
+  - nucleo
+  - adaptadores
+  - linha-de-comando
+  - atualizacao
+  - firmware
+  - empacotamento
+feature:
+  - repasse-de-mensagens
+  - prevencao-de-loop
+  - limite-de-envio
+  - enlace-mqtt
+  - radio-meshtastic
+  - radio-meshcore
+  - reconexao
+  - validacao-de-configuracao
+  - autoatualizacao
+  - ota-firmware

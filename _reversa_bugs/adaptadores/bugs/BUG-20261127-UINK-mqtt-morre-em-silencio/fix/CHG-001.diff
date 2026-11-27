@@ -1,0 +1,58 @@
+diff --git a/tests/test_gateway.py b/tests/test_gateway.py
+index b32e614..d9212ca 100644
+--- a/tests/test_gateway.py
++++ b/tests/test_gateway.py
+@@ -192,3 +192,53 @@ def test_check_example_config(capsys, monkeypatch):
+     monkeypatch.setattr("sys.argv", ["mesh-gateway", "--check", "-c", str(example)])
+     m.main()
+     assert "OK" in capsys.readouterr().out
++
++
++# BUG-20261127-UINK: enlace MQTT morria em silêncio em falha que não é de rede.
++
++def test_mqtt_without_host_is_config_error():
++    """Reprodução: sem 'host', o erro só aparecia dentro da tarefa MQTT."""
++    from mesh_gateway.__main__ import build
++
++    with pytest.raises(ValueError, match="host"):
++        build({"adapters": {"net": {"type": "mqtt"}}, "routes": [["net:a", "net:b"]]})
++
++
++async def test_mqtt_unexpected_error_sets_failed(monkeypatch):
++    """Reprodução: exceção que não é MqttError deve derrubar o enlace de forma visível."""
++    import aiomqtt
++
++    from mesh_gateway.adapters import mqtt
++
++    class Boom:
++        def __init__(self, *a, **kw):
++            raise RuntimeError("falha inesperada")
++
++    monkeypatch.setattr(aiomqtt, "Client", Boom)
++    ad = mqtt.MqttAdapter("net", {"type": "mqtt", "host": "127.0.0.1"}, "gw")
++    await ad.start()
++    await asyncio.wait_for(ad.failed.wait(), 2)
++    await ad.stop()
++
++
++async def test_mqtt_network_error_keeps_retrying(monkeypatch):
++    """Regressão: queda de rede (MqttError) continua reconectando sem derrubar o gateway."""
++    import aiomqtt
++
++    from mesh_gateway.adapters import mqtt
++
++    attempts = []
++
++    class Down:
++        def __init__(self, *a, **kw):
++            attempts.append(1)
++            raise aiomqtt.MqttError("broker fora do ar")
++
++    monkeypatch.setattr(aiomqtt, "Client", Down)
++    monkeypatch.setattr(mqtt, "RECONNECT_SECONDS", 0.01)
++    ad = mqtt.MqttAdapter("net", {"type": "mqtt", "host": "127.0.0.1"}, "gw")
++    await ad.start()
++    await asyncio.sleep(0.2)
++    assert len(attempts) >= 3
++    assert not ad.failed.is_set()
++    await ad.stop()

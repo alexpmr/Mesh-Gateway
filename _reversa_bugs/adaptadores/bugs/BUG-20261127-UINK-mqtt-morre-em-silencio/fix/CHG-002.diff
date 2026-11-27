@@ -1,0 +1,39 @@
+diff --git a/mesh_gateway/adapters/mqtt.py b/mesh_gateway/adapters/mqtt.py
+index 0c95c9f..a15d88f 100644
+--- a/mesh_gateway/adapters/mqtt.py
++++ b/mesh_gateway/adapters/mqtt.py
+@@ -9,6 +9,8 @@ from .base import Adapter
+ 
+ log = logging.getLogger(__name__)
+ 
++RECONNECT_SECONDS = 5  # espera entre tentativas quando o broker cai
++
+ 
+ class MqttAdapter(Adapter):
+     """Enlace por internet entre gateways.
+@@ -19,6 +21,8 @@ class MqttAdapter(Adapter):
+ 
+     def __init__(self, name: str, cfg: dict, gateway_id: str = ""):
+         super().__init__(name, cfg)
++        if not cfg.get("host"):
++            raise ValueError(f"adaptador '{name}': 'host' é obrigatório para type: mqtt")
+         self.gateway_id = gateway_id
+         self._topic = cfg.get("topic", "meshgateway").rstrip("/")
+         self._outbox: asyncio.Queue[tuple[str, str]] = asyncio.Queue(maxsize=200)
+@@ -46,8 +50,14 @@ class MqttAdapter(Adapter):
+                     log.info("%s: conectado ao broker %s", self.name, cfg["host"])
+                     await asyncio.gather(self._reader(client), self._writer(client))
+             except aiomqtt.MqttError as e:
+-                log.warning("%s: MQTT caiu (%s); tentando de novo em 5 s", self.name, e)
+-                await asyncio.sleep(5)
++                log.warning("%s: MQTT caiu (%s); tentando de novo em %g s", self.name, e, RECONNECT_SECONDS)
++                await asyncio.sleep(RECONNECT_SECONDS)
++            except Exception:
++                # Erro que não é de rede: avisa o gateway, que registra e reconecta tudo,
++                # em vez de seguir sem enlace de internet e sem aviso.
++                log.exception("%s: erro inesperado no enlace MQTT", self.name)
++                self.failed.set()
++                return
+ 
+     async def _reader(self, client) -> None:
+         async for m in client.messages:
