@@ -4,20 +4,142 @@
   "user_name": "alexpmr",
   "chat_language": "pt-br",
   "doc_language": "Português",
-  "answer_mode": "chat",
+  "answer_mode": "file",
   "doc_level": "completo",
   "output_folder": "_reversa_sdd",
   "forward_folder": "_reversa_forward",
-  "phase": null,
-  "completed": [],
-  "pending": [
+  "phase": "concluido",
+  "completed": [
     "reconhecimento",
     "escavacao",
     "interpretacao",
     "geracao",
     "revisao"
   ],
-  "checkpoints": {},
+  "pending": [],
+  "checkpoints": {
+    "scout": {
+      "completed_at": "2026-11-27T12:05:00Z",
+      "files": [
+        "_reversa_sdd/inventory.md",
+        "_reversa_sdd/dependencies.md",
+        ".reversa/context/surface.json"
+      ]
+    },
+    "archaeologist": {
+      "completed_at": "2026-11-27T12:30:00Z",
+      "modules_analyzed": [
+        "cli",
+        "core",
+        "adapters",
+        "update",
+        "firmware",
+        "packaging"
+      ],
+      "modules_pending": [],
+      "files": [
+        "_reversa_sdd/code-analysis.md",
+        "_reversa_sdd/data-dictionary.md",
+        ".reversa/context/modules.json",
+        "_reversa_sdd/flowcharts/cli.md",
+        "_reversa_sdd/flowcharts/core.md",
+        "_reversa_sdd/flowcharts/adapters.md",
+        "_reversa_sdd/flowcharts/update.md",
+        "_reversa_sdd/flowcharts/firmware.md",
+        "_reversa_sdd/flowcharts/packaging.md"
+      ]
+    },
+    "detective": {
+      "completed_at": "2026-11-27T12:50:00Z",
+      "files": [
+        "_reversa_sdd/domain.md",
+        "_reversa_sdd/state-machines.md",
+        "_reversa_sdd/permissions.md",
+        "_reversa_sdd/questions.md",
+        "_reversa_sdd/adrs/001-python-asyncio.md",
+        "_reversa_sdd/adrs/002-ponte-por-reescrita-de-texto.md",
+        "_reversa_sdd/adrs/003-mqtt-entre-gateways.md",
+        "_reversa_sdd/adrs/004-limite-de-envio-por-balde-de-fichas.md",
+        "_reversa_sdd/adrs/005-reconexao-interna.md",
+        "_reversa_sdd/adrs/006-windows-via-pyinstaller-no-ci.md",
+        "_reversa_sdd/adrs/007-autoatualizacao-por-github-releases.md",
+        "_reversa_sdd/adrs/008-ota-de-firmware-restrita.md"
+      ]
+    },
+    "architect": {
+      "completed_at": "2026-11-27T13:05:00Z",
+      "files": [
+        "_reversa_sdd/architecture.md",
+        "_reversa_sdd/c4-context.md",
+        "_reversa_sdd/c4-containers.md",
+        "_reversa_sdd/c4-components.md",
+        "_reversa_sdd/erd-complete.md",
+        "_reversa_sdd/traceability/spec-impact-matrix.md"
+      ]
+    },
+    "writer": {
+      "completed_at": "2026-11-27T13:40:00Z",
+      "units": [
+        "nucleo",
+        "adaptadores",
+        "linha-de-comando",
+        "atualizacao",
+        "firmware",
+        "empacotamento"
+      ],
+      "files": [
+        "_reversa_sdd/adaptadores/contracts.md",
+        "_reversa_sdd/adaptadores/design.md",
+        "_reversa_sdd/adaptadores/requirements.md",
+        "_reversa_sdd/adaptadores/tasks.md",
+        "_reversa_sdd/adrs/007-autoatualizacao-por-github-releases.md",
+        "_reversa_sdd/adrs/008-ota-de-firmware-restrita.md",
+        "_reversa_sdd/atualizacao/design.md",
+        "_reversa_sdd/atualizacao/requirements.md",
+        "_reversa_sdd/atualizacao/tasks.md",
+        "_reversa_sdd/empacotamento/design.md",
+        "_reversa_sdd/empacotamento/requirements.md",
+        "_reversa_sdd/empacotamento/tasks.md",
+        "_reversa_sdd/firmware/design.md",
+        "_reversa_sdd/firmware/requirements.md",
+        "_reversa_sdd/firmware/tasks.md",
+        "_reversa_sdd/flowcharts/firmware.md",
+        "_reversa_sdd/linha-de-comando/contracts.md",
+        "_reversa_sdd/linha-de-comando/design.md",
+        "_reversa_sdd/linha-de-comando/requirements.md",
+        "_reversa_sdd/linha-de-comando/tasks.md",
+        "_reversa_sdd/nucleo/design.md",
+        "_reversa_sdd/nucleo/requirements.md",
+        "_reversa_sdd/nucleo/tasks.md",
+        "_reversa_sdd/user-stories/operar-e-atualizar.md",
+        "_reversa_sdd/user-stories/repassar-mensagens.md",
+        "_reversa_sdd/traceability/code-spec-matrix.md"
+      ],
+      "openapi": "n/a (sem API HTTP)"
+    },
+    "reviewer": {
+      "completed_at": "2026-11-27T14:00:00Z",
+      "files": [
+        "_reversa_sdd/confidence-report.md",
+        "_reversa_sdd/gaps.md",
+        "_reversa_sdd/questions.md"
+      ],
+      "confidence": 92,
+      "counts": {
+        "green": 481,
+        "yellow": 37,
+        "red": 26
+      }
+    },
+    "report_pdf": {
+      "completed_at": "2026-11-27T22:45:00Z",
+      "files": [
+        "_reversa_sdd/sumario-executivo.md",
+        "_reversa_sdd/relatorio-reversa-mesh-gateway.pdf"
+      ],
+      "pages": 115
+    }
+  },
   "engines": [
     "claude-code"
   ],
@@ -281,5 +403,11 @@
     ".reversa/plan.md",
     ".reversa/version",
     ".reversa/_config/manifest.yaml"
-  ]
+  ],
+  "specs_choice": "auto",
+  "mode": "autonomous",
+  "redator_progress": {
+    "done": 26,
+    "total": 26
+  }
 }

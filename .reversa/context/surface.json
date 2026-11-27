@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-11-27T12:00:00Z",
+  "project_root": "/home/user/mesh-gateway",
+  "languages": [
+    {
+      "name": "Python",
+      "extensions": [
+        ".py"
+      ],
+      "file_count": 15
+    },
+    {
+      "name": "YAML",
+      "extensions": [
+        ".yml",
+        ".yaml"
+      ],
+      "file_count": 3
+    },
+    {
+      "name": "PowerShell",
+      "extensions": [
+        ".ps1"
+      ],
+      "file_count": 1
+    },
+    {
+      "name": "Batch",
+      "extensions": [
+        ".bat"
+      ],
+      "file_count": 1
+    }
+  ],
+  "primary_language": "Python",
+  "frameworks": [
+    {
+      "name": "meshtastic",
+      "version": ">=2.5 (2.7.11)",
+      "source": "pyproject.toml"
+    },
+    {
+      "name": "meshcore",
+      "version": ">=2.3 (2.3.19)",
+      "source": "pyproject.toml"
+    },
+    {
+      "name": "aiomqtt",
+      "version": ">=2.3 (2.5.1)",
+      "source": "pyproject.toml"
+    },
+    {
+      "name": "PyYAML",
+      "version": ">=6 (6.0.3)",
+      "source": "pyproject.toml"
+    },
+    {
+      "name": "asyncio",
+      "version": "stdlib",
+      "source": "código"
+    }
+  ],
+  "package_manager": "pip",
+  "entry_points": [
+    {
+      "path": "mesh_gateway/__main__.py",
+      "type": "cli_entry"
+    },
+    {
+      "path": "packaging/windows/entry.py",
+      "type": "frozen_exe_entry"
+    }
+  ],
+  "config_files": [
+    "pyproject.toml",
+    "config.example.yaml"
+  ],
+  "ci_cd": [
+    ".github/workflows/ci.yml"
+  ],
+  "docker": {
+    "dockerfile": "Dockerfile",
+    "compose": "docker-compose.yml"
+  },
+  "database_hints": [],
+  "test_framework": "pytest + pytest-asyncio",
+  "test_file_count": 2,
+  "modules": [
+    "cli",
+    "core",
+    "adapters",
+    "update",
+    "firmware",
+    "packaging"
+  ],
+  "total_files": 28,
+  "organization_suggestion": {
+    "granularity": "module",
+    "rationale": "O pacote mesh_gateway é dividido em módulos por responsabilidade (core, adapters, update, firmware, cli), sem rotas HTTP nem specs BDD.",
+    "signals": [
+      {
+        "type": "top_level_domain_folders",
+        "evidence": [
+          "mesh_gateway/adapters/",
+          "mesh_gateway/router.py",
+          "mesh_gateway/update.py",
+          "mesh_gateway/firmware.py"
+        ]
+      }
+    ],
+    "features": []
+  }
+}

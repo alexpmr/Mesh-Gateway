@@ -1,0 +1,651 @@
+{
+  "generated_at": "2026-11-27T12:30:00Z",
+  "modules": [
+    {
+      "name": "cli",
+      "path": "mesh_gateway/__main__.py",
+      "purpose": "CLI, configuração, ciclo de vida, reconexão e códigos de saída",
+      "primary_files": [
+        "mesh_gateway/__main__.py",
+        "mesh_gateway/__init__.py"
+      ],
+      "functions": [
+        {
+          "name": "build",
+          "file": "mesh_gateway/__main__.py",
+          "params": [
+            "cfg: dict"
+          ],
+          "returns": "tuple[dict, Router]",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "run",
+          "file": "mesh_gateway/__main__.py",
+          "params": [
+            "cfg: dict"
+          ],
+          "returns": "int",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "_run_loop",
+          "file": "mesh_gateway/__main__.py",
+          "params": [
+            "cfg",
+            "reconnect",
+            "restart"
+          ],
+          "returns": "int",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "find_config",
+          "file": "mesh_gateway/__main__.py",
+          "params": [
+            "path"
+          ],
+          "returns": "str",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "asyncio_run",
+          "file": "mesh_gateway/__main__.py",
+          "params": [
+            "coro"
+          ],
+          "returns": "Any",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "main",
+          "file": "mesh_gateway/__main__.py",
+          "params": [],
+          "returns": "None",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "gateway_id padrão é o hostname",
+          "location": "mesh_gateway/__main__.py:25",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "reconnect_seconds padrão 15; 0 encerra com código 1",
+          "location": "mesh_gateway/__main__.py:35",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "ValueError/KeyError no ciclo encerram o processo",
+          "location": "mesh_gateway/__main__.py:61",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "config.yaml: pasta atual, depois ao lado do executável",
+          "location": "mesh_gateway/__main__.py:85",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Windows usa SelectorEventLoop",
+          "location": "mesh_gateway/__main__.py:99",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "core",
+        "adapters",
+        "update",
+        "firmware"
+      ],
+      "algorithms": [
+        "ciclo conectar-operar-reconectar"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "core",
+      "path": "mesh_gateway/router.py",
+      "purpose": "Mensagem, prevenção de loop, rotas, deduplicação e limite de envio",
+      "primary_files": [
+        "mesh_gateway/message.py",
+        "mesh_gateway/router.py"
+      ],
+      "functions": [
+        {
+          "name": "Message.format",
+          "file": "mesh_gateway/message.py",
+          "params": [
+            "max_bytes"
+          ],
+          "returns": "str",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "is_bridged",
+          "file": "mesh_gateway/message.py",
+          "params": [
+            "text"
+          ],
+          "returns": "bool",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "parse_routes",
+          "file": "mesh_gateway/router.py",
+          "params": [
+            "routes",
+            "adapters"
+          ],
+          "returns": "dict[Point, list[Point]]",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Outbox.put",
+          "file": "mesh_gateway/router.py",
+          "params": [
+            "channel",
+            "msg"
+          ],
+          "returns": "bool",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Outbox.run",
+          "file": "mesh_gateway/router.py",
+          "params": [],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Router.handle",
+          "file": "mesh_gateway/router.py",
+          "params": [
+            "source",
+            "channel",
+            "msg"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Message",
+          "fields": [
+            {
+              "name": "origin",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "sender",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "text",
+              "type": "str",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Outbox",
+          "fields": [
+            {
+              "name": "rate",
+              "type": "float",
+              "required": true
+            },
+            {
+              "name": "capacity",
+              "type": "int",
+              "required": true
+            },
+            {
+              "name": "tokens",
+              "type": "float",
+              "required": true
+            },
+            {
+              "name": "queue",
+              "type": "asyncio.Queue",
+              "required": true
+            },
+            {
+              "name": "dropped",
+              "type": "int",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Prefixo [XX:nome] recebido por rádio não é repassado",
+          "location": "mesh_gateway/message.py:9",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Corte em max_bytes UTF-8 com reticências",
+          "location": "mesh_gateway/message.py:18",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Lista bidirecional; {from,to} mão única",
+          "location": "mesh_gateway/router.py:37",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Mensagem igual em dedup_seconds é descartada, em qualquer canal",
+          "location": "mesh_gateway/router.py:150",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Rádios 10/min, rajada 3, fila 20; MQTT sem limite, fila 200",
+          "location": "mesh_gateway/router.py:17",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Fila cheia descarta a nova",
+          "location": "mesh_gateway/router.py:90",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Falha de envio não é repetida",
+          "location": "mesh_gateway/router.py:113",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "adapters"
+      ],
+      "algorithms": [
+        "balde de fichas",
+        "cache temporal de deduplicação",
+        "expansão de grupos de rotas"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "adapters",
+      "path": "mesh_gateway/adapters",
+      "purpose": "Rádios Meshtastic e MeshCore e broker MQTT",
+      "primary_files": [
+        "mesh_gateway/adapters/base.py",
+        "mesh_gateway/adapters/__init__.py",
+        "mesh_gateway/adapters/meshtastic.py",
+        "mesh_gateway/adapters/meshcore.py",
+        "mesh_gateway/adapters/mqtt.py"
+      ],
+      "functions": [
+        {
+          "name": "create_adapter",
+          "file": "mesh_gateway/adapters/__init__.py",
+          "params": [
+            "name",
+            "cfg",
+            "gateway_id"
+          ],
+          "returns": "Adapter",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "parse_packet",
+          "file": "mesh_gateway/adapters/meshtastic.py",
+          "params": [
+            "packet",
+            "my_num",
+            "nodes"
+          ],
+          "returns": "tuple|None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "parse_channel_event",
+          "file": "mesh_gateway/adapters/meshcore.py",
+          "params": [
+            "payload"
+          ],
+          "returns": "tuple|None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MqttAdapter.send",
+          "file": "mesh_gateway/adapters/mqtt.py",
+          "params": [
+            "channel",
+            "msg"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Adapter",
+          "fields": [
+            {
+              "name": "name",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "cfg",
+              "type": "dict",
+              "required": true
+            },
+            {
+              "name": "on_message",
+              "type": "callable",
+              "required": true
+            },
+            {
+              "name": "failed",
+              "type": "asyncio.Event",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MqttPayload",
+          "fields": [
+            {
+              "name": "gw",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "origin",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "sender",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "text",
+              "type": "str",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Meshtastic: só broadcast, ignora próprio nó e DMs",
+          "location": "mesh_gateway/adapters/meshtastic.py:21",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Autor: longName, shortName ou !id",
+          "location": "mesh_gateway/adapters/meshtastic.py:27",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "MeshCore: 'Nome: texto'",
+          "location": "mesh_gateway/adapters/meshcore.py:16",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "MQTT ignora o próprio gateway_id",
+          "location": "mesh_gateway/adapters/mqtt.py:57",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "MQTT reconecta a cada 5 s e não derruba o gateway",
+          "location": "mesh_gateway/adapters/mqtt.py:36",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "max_bytes 200 Meshtastic, 130 MeshCore",
+          "location": "mesh_gateway/adapters/meshtastic.py:73",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "core"
+      ],
+      "algorithms": [
+        "ponte thread→asyncio"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "update",
+      "path": "mesh_gateway/update.py",
+      "purpose": "Autoatualização via GitHub Releases",
+      "primary_files": [
+        "mesh_gateway/update.py"
+      ],
+      "functions": [
+        {
+          "name": "latest_release",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "repo",
+            "api"
+          ],
+          "returns": "Release",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "check",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "repo",
+            "api"
+          ],
+          "returns": "Release|None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "apply_exe",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "rel",
+            "exe_path"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "apply_pip",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "rel",
+            "repo"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "auto_update_loop",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "cfg",
+            "restart"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "cli",
+          "file": "mesh_gateway/update.py",
+          "params": [
+            "args"
+          ],
+          "returns": "int",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Release",
+          "fields": [
+            {
+              "name": "tag",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "version",
+              "type": "tuple[int,...]",
+              "required": true
+            },
+            {
+              "name": "assets",
+              "type": "dict[str,str]",
+              "required": true
+            },
+            {
+              "name": "url",
+              "type": "str",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Só versão estritamente maior",
+          "location": "mesh_gateway/update.py:102",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Exe só é trocado se o SHA-256 conferir",
+          "location": "mesh_gateway/update.py:121",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Docker não se autoatualiza",
+          "location": "mesh_gateway/update.py:155",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "auto=false, notify=true; check_hours mín. 1",
+          "location": "mesh_gateway/update.py:183",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Após autoatualizar sai com código 3",
+          "location": "mesh_gateway/update.py:40",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "algorithms": [
+        "troca do executável com rollback"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "firmware",
+      "path": "mesh_gateway/firmware.py",
+      "purpose": "Firmware dos rádios",
+      "primary_files": [
+        "mesh_gateway/firmware.py"
+      ],
+      "functions": [
+        {
+          "name": "meshtastic_wifi_ota",
+          "file": "mesh_gateway/firmware.py",
+          "params": [
+            "cfg",
+            "firmware_file",
+            "progress"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "meshtastic_dfu",
+          "file": "mesh_gateway/firmware.py",
+          "params": [
+            "cfg",
+            "progress"
+          ],
+          "returns": "None",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "cli",
+          "file": "mesh_gateway/firmware.py",
+          "params": [
+            "args",
+            "cfg"
+          ],
+          "returns": "int",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "OTA Wi-Fi exige tcp e firmware >= 2.7.18",
+          "location": "mesh_gateway/firmware.py:24",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Até 5 tentativas de envio",
+          "location": "mesh_gateway/firmware.py:100",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "MeshCore não suportado",
+          "location": "mesh_gateway/firmware.py:25",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "algorithms": [],
+      "complexity": "low"
+    },
+    {
+      "name": "packaging",
+      "path": "packaging/",
+      "purpose": "Windows, systemd, Docker e CI",
+      "primary_files": [
+        "packaging/windows/build.ps1",
+        "packaging/windows/iniciar.bat",
+        "deploy/mesh-gateway.service",
+        "Dockerfile",
+        "docker-compose.yml",
+        ".github/workflows/ci.yml"
+      ],
+      "functions": [],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "iniciar.bat reinicia se sair com 3",
+          "location": "packaging/windows/iniciar.bat",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Release só em tags v*",
+          "location": ".github/workflows/ci.yml",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "systemd com DynamicUser e dialout",
+          "location": "deploy/mesh-gateway.service",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "cli"
+      ],
+      "algorithms": [],
+      "complexity": "low"
+    }
+  ]
+}

@@ -8,9 +8,9 @@
 
 ## Fase 1: Reconhecimento 🔍
 
-- [ ] **Scout** — Mapeamento de estrutura de pastas e tecnologias
-- [ ] **Scout** — Análise de dependências e gerenciadores de pacotes
-- [ ] **Scout** — Identificação de entry points, CI/CD e configurações
+- [x] ✅ **Scout** — Mapeamento de estrutura de pastas e tecnologias
+- [x] ✅ **Scout** — Análise de dependências e gerenciadores de pacotes
+- [x] ✅ **Scout** — Identificação de entry points, CI/CD e configurações
 
 ## Decisão de organização das specs 🗂️
 
@@ -20,33 +20,40 @@
 
 > O Reversa preenche esta seção com os módulos reais após o Scout concluir o reconhecimento.
 
-- [ ] **Arqueólogo** — Análise dos módulos identificados pelo Scout
+- [x] ✅ **Arqueólogo** — Análise do módulo `cli`: CLI, ciclo de vida e reconexão (`__main__.py`)
+- [x] ✅ **Arqueólogo** — Análise do módulo `core`: mensagem, rotas, deduplicação e filas (`message.py`, `router.py`)
+- [x] ✅ **Arqueólogo** — Análise do módulo `adapters`: Meshtastic, MeshCore e MQTT (`adapters/`)
+- [x] ✅ **Arqueólogo** — Análise do módulo `update`: autoatualização via GitHub Releases (`update.py`)
+- [x] ✅ **Arqueólogo** — Análise do módulo `firmware`: OTA de firmware dos rádios (`firmware.py`)
+- [x] ✅ **Arqueólogo** — Análise do módulo `packaging`: Windows, systemd, Docker e CI
 
 ## Fase 3: Interpretação 🧠
 
-- [ ] **Detetive** — Arqueologia Git e ADRs retroativos
-- [ ] **Detetive** — Regras de negócio implícitas e máquinas de estado
-- [ ] **Detetive** — Matriz de permissões (RBAC/ACL)
-- [ ] **Arquiteto** — Diagramas C4 (Contexto, Containers, Componentes)
-- [ ] **Arquiteto** — ERD completo e integrações externas
-- [ ] **Arquiteto** — Spec Impact Matrix
+- [x] ✅ **Detetive** — Arqueologia Git e ADRs retroativos
+- [x] ✅ **Detetive** — Regras de negócio implícitas e máquinas de estado
+- [x] ✅ **Detetive** — Matriz de permissões (RBAC/ACL)
+- [x] ✅ **Arquiteto** — Diagramas C4 (Contexto, Containers, Componentes)
+- [x] ✅ **Arquiteto** — ERD completo e integrações externas
+- [x] ✅ **Arquiteto** — Spec Impact Matrix
 
 ## Fase 4: Geração 📝
 
-- [ ] **Redator** — Specs SDD por componente
-- [ ] **Redator** — OpenAPI (se aplicável)
-- [ ] **Redator** — User Stories (se aplicável)
-- [ ] **Redator** — Code/Spec Matrix
+- [x] ✅ **Redator** — Specs SDD por componente
+- [x] ✅ **Redator** — OpenAPI (se aplicável)
+- [x] ✅ **Redator** — User Stories (se aplicável)
+- [x] ✅ **Redator** — Code/Spec Matrix
 
 ## Fase 5: Revisão ✅
 
-- [ ] **Revisor** — Revisão cruzada de specs
-- [ ] **Revisor** — Resolução de lacunas com o usuário
-- [ ] **Revisor** — Relatório de confiança final
+- [x] ✅ **Revisor** — Revisão cruzada de specs
+- [x] ✅ **Revisor** — Resolução de lacunas com o usuário
+- [x] ✅ **Revisor** — Relatório de confiança final
 
 ---
 
 ## Agentes Independentes
+
+> Não aplicáveis a este projeto (sem interface, sem banco, sem sistema em execução acessível): Visor, Data Master, Design System e Tracer foram pulados.
 
 > Execute estes agentes quando os recursos estiverem disponíveis — podem rodar em qualquer fase.
 
